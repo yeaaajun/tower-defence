@@ -254,6 +254,20 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
   #md{inset:0;padding:8px;overflow:auto}
   #md>.pn{width:min(94%,620px);max-width:none;max-height:94%;overflow:auto}
   #tt{max-width:min(240px,70%);font-size:11px}
+
+  /* Preserve the battlefield, vertical loadout and tower-info columns in rotated portrait fallback. */
+  #game .gm{display:grid!important;grid-template-columns:minmax(0,1fr) 76px minmax(190px,28%)!important;grid-template-rows:minmax(0,1fr)!important;gap:6px!important;height:calc(100% - 66px)!important;min-height:0!important;overflow:hidden!important}
+  #game .gm>div:first-child{display:contents!important}
+  #game .cw{grid-column:1!important;grid-row:1!important;display:flex!important;align-items:stretch!important;justify-content:center!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important}
+  #game #cv{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;object-fit:fill!important;margin:0!important}
+  #game #bar{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;width:76px!important;height:100%!important;min-width:0!important;min-height:0!important;flex:0 0 76px!important;gap:5px!important;padding:2px 3px!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;scroll-snap-type:y proximity!important}
+  #game #bar>.card{flex:0 0 60px!important;width:100%!important;min-width:0!important;min-height:0!important;padding:2px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:1px!important;font-size:9px!important;line-height:1.1!important;scroll-snap-align:start!important}
+  #game #bar>.card img{width:32px!important;height:32px!important}
+  #game #bar>.card small{font-size:8px!important;line-height:1.05!important}
+  #game #inf{grid-column:3!important;grid-row:1!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;padding:7px!important;font-size:11px!important}
+  #game #inf h3{font-size:15px!important}
+  #game #inf button{min-height:28px!important;padding:4px 6px!important;font-size:10px!important}
+
 }
 
 /* Unclipped battle controls when a phone is already held sideways. */
@@ -314,6 +328,29 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
   #game #inf h3{font-size:15px!important}
   #game #inf button{min-height:28px!important;padding:4px 6px!important;font-size:10px!important}
 }
+
+/* Larger tower catalogue cards and a wider list/detail split. */
+#shop .shop{grid-template-columns:minmax(310px,1.12fr) minmax(250px,.95fr) minmax(270px,1fr);gap:12px;height:min(700px,82vh)}
+#shop .shop>div:first-child{min-width:0;padding:12px}
+#shop .lst{gap:9px;padding:2px;scrollbar-gutter:stable}
+#shop .it{width:100%;min-height:76px;padding:8px 10px;gap:12px;border-radius:12px;align-items:center}
+#shop .it img{width:56px;height:56px;flex:0 0 56px}
+#shop .it span{min-width:0}
+#shop .it span b{font-size:16px;line-height:1.35}
+#shop .it span small{font-size:12px;line-height:1.35}
+#shop .it .role-badge{font-size:11px;padding:1px 6px}
+#shop .shop select{max-width:100%;min-width:0;padding:8px;font-size:14px}
+#shop #sm>img{width:min(190px,82%);max-height:38%;object-fit:contain}
+@media (pointer:coarse) and (max-width:900px){
+  #shop .shop{grid-template-columns:minmax(235px,1.15fr) minmax(215px,1fr) minmax(225px,1fr)!important;gap:10px;height:calc(100% - 62px);min-height:0}
+  #shop .shop>div{min-width:0;min-height:0;overflow:auto;padding:9px}
+  #shop .lst{max-height:none;min-height:0;gap:8px}
+  #shop .it{min-height:68px;padding:7px 8px;gap:9px}
+  #shop .it img{width:50px;height:50px;flex-basis:50px}
+  #shop .it span b{font-size:14px}
+  #shop .it span small{font-size:11px}
+}
+
 </style></head><body>
 <div id="menu" class="scr"><div id="season-banner" class="hide" role="status" aria-live="polite"></div><svg class="lg" viewBox="0 0 64 64"><path d="M6 56V22h9v6h7v-6h6v-8h8v8h6v6h7v-6h9v34Z" fill="#9fb0d0" stroke="#2b3550" stroke-width="3" stroke-linejoin="round"/><path d="M26 56V42a6 6 0 0 1 12 0v14Z" fill="#232a36"/><path d="M32 14V3l11 4-11 4" fill="#ff5a5a"/></svg><h1>타워 디펜스</h1><p class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffc233" stroke="#b4750a" stroke-width="2"/><path d="M12 7v10M9 10h6" stroke="#b4750a" stroke-width="2"/></svg>보유 코인 <b class="cn"></b></p><p class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 6-7 12L5 9z" fill="#b04dff" stroke="#5a1a99" stroke-width="1.5" stroke-linejoin="round"/></svg>젬 <b class="gn"></b></p>
 <div class="mgrid"><button class="mb1" onclick="openSetup()"><svg class="mi" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/></svg>게임 시작</button><button class="mb2" onclick="openShop()"><svg class="mi" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.5a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 9H7"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>상점</button><button class="mb3" onclick="openLoad()"><svg class="mi" viewBox="0 0 24 24"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M8 12h8"/></svg>로드아웃</button><button class="mb11" onclick="openSkins()"><svg class="mi" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z"/><circle cx="7.5" cy="10" r="1" fill="currentColor"/><circle cx="11" cy="6.8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/></svg>스킨</button><button class="mb8" onclick="openAch()"><svg class="mi" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 2h8"/></svg>도전과제</button><button class="mb7" onclick="openDex()"><svg class="mi" viewBox="0 0 24 24"><path d="M3.5 5.5A2.5 2.5 0 0 1 6 3h5.4v16H6a2.5 2.5 0 0 0-2.5 2.5v-16Z"/><path d="M20.5 5.5A2.5 2.5 0 0 0 18 3h-5.4v16H18a2.5 2.5 0 0 1 2.5 2.5v-16Z"/><path d="M6 7h3.2M6 10h3.2m5.6-3H18m-3.2 3H18"/></svg>도감</button><button class="mb6" onclick="openTree()"><svg class="mi" viewBox="0 0 24 24"><path d="M12 21V8m0 4-6-5m6 2 6-5M7 7l-2-4m2 4 4-2m6-3-1 5m1-5 4 1"/><circle cx="12" cy="6" r="2"/><circle cx="5" cy="3" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>스킬 트리</button><button class="mb5" onclick="openSs()"><svg class="mi" viewBox="0 0 24 24"><path d="M20 4C11 4 5 7 5 14a6 6 0 0 0 6 6c7 0 9-7 9-16Z"/><path d="M4 21c3-6 7-9 12-12"/></svg>시즌</button><button class="mb9" onclick="openEnd()"><svg class="mi" viewBox="0 0 24 24"><path d="M12 3 21 8v8l-9 5-9-5V8l9-5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>심연 원정</button><button class="mb10" onclick="openChallenges()"><svg class="mi" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>도전 센터</button><button class="mb4" onclick="openSet()"><svg class="mi" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.64-.94l-.36-2.54A.5.5 0 0 0 13.88 2h-3.76a.5.5 0 0 0-.49.42l-.36 2.54c-.6.24-1.14.56-1.64.94l-2.39-.96a.5.5 0 0 0-.61.22L2.72 8.48a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.62-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.21.37.3.61.22l2.39-.96c.5.39 1.04.71 1.64.94l.36 2.54c.04.24.25.42.49.42h3.76c.24 0 .45-.18.49-.42l.36-2.54c.6-.23 1.14-.55 1.64-.94l2.39.96c.24.08.49-.01.61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58z M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>설정</button></div></div>
@@ -445,6 +482,17 @@ const T=[
 {id:'acid',name:'산성 포대',g:6,price:0,tree:1,cost:430,dmg:14,rate:1.3,range:3.4,c:'#8fdb65',fx:{splash:.7,cor:[.18,3]},desc:'[트리 · 기계공학의 길] 산성 파편으로 장갑을 부식시켜 후속 공격이 더 아프게 한다.'},
 {id:'fieldrepair',name:'야전 정비소',g:2,price:1100,cost:260,dmg:0,rate:0,range:1.5,c:'#62d6a0',fx:{},aura:1,repair:6,desc:'공격하지 않는다. 웨이브를 완전히 정리할 때마다 기지 체력을 6 회복한다.'},
 {id:'signal',name:'추적 신호기',g:2,price:1250,cost:240,dmg:0,rate:0,range:3.2,c:'#6edcff',fx:{},aura:1,buff:{hd:1,crit:.08},desc:'공격하지 않는다. 주변 타워에 히든 감지와 치명타 확률 +8%를 부여한다.'},
+
+{id:'ballista',name:'중형 발리스타',g:1,price:680,cost:145,dmg:48,rate:.78,range:5.2,c:'#c69a62',fx:{pierce:1,boss:.2},desc:'긴 사거리에서 굵은 관통 볼트를 발사합니다. 한 줄로 몰려오는 적과 중형 보스 대응에 좋습니다.'},
+{id:'hawk',name:'매의 감시탑',g:1,price:760,cost:150,dmg:18,rate:1.6,range:4.3,c:'#7fc9df',aa:1,hd:1,fx:{crit:[.16,2.2]},desc:'공중과 히든 적을 모두 찾아냅니다. 빠르게 움직이는 특수 적을 추적하는 정찰 타워입니다.'},
+{id:'sapper',name:'철갑 파쇄기',g:2,price:1450,cost:260,dmg:14,rate:1.4,range:3.5,c:'#8ec38a',fx:{cor:[.22,3.5],mk:[.08,3]},desc:'산성 탄환으로 장갑을 약화시키고 표식을 남깁니다. 아군의 집중 공격을 돕습니다.'},
+{id:'ricochet',name:'도탄 연사포',g:2,price:1600,cost:280,dmg:25,rate:1.7,range:3.6,c:'#e5c66f',fx:{chain:3,crit:[.08,2]},desc:'탄환이 주변 적에게 튕깁니다. 밀집한 적 무리를 빠르게 정리합니다.'},
+{id:'shrine',name:'수호 정령상',g:2,price:1750,cost:300,dmg:0,rate:0,range:3.1,c:'#b9a0ef',fx:{},aura:1,buff:{d:.12,r:.08,g:.25,hd:1},desc:'공격하지 않는 지원 타워입니다. 주변 타워의 공격력·사거리·발사속도를 높이고 히든 감지를 부여합니다.'},
+{id:'bloom',name:'덩굴 포자탑',g:3,price:2800,cost:410,dmg:26,rate:1.4,range:3.2,c:'#92d45e',fx:{splash:1.15,dot:[38,3]},desc:'착탄 지점에 포자를 퍼뜨려 주변 적에게 지속 피해를 줍니다. 무리 지어 오는 적에게 강합니다.'},
+{id:'siege',name:'거대 공성포',g:3,price:3300,cost:480,dmg:190,rate:.45,range:6.2,c:'#d8a16c',fx:{pierce:1,boss:.55},chg:[2.5,2.1],desc:'사격을 쉬는 동안 포탄을 충전합니다. 긴 사거리와 관통력으로 보스와 대형 적을 노립니다.'},
+{id:'monsoon',name:'폭우 소환탑',g:4,price:5200,cost:780,dmg:78,rate:1,range:4.5,c:'#58b8dc',fx:{splash:1.9,slow:[.6,1.6],chain:2},desc:'폭우를 떨어뜨려 적 무리를 둔화시키고 번개를 연쇄시킵니다.'},
+{id:'guardian',name:'성역 수호탑',g:4,price:6000,cost:820,dmg:0,rate:0,range:3.8,c:'#e6d38d',fx:{},aura:1,buff:{d:.17,r:.13,crit:.06},desc:'공격하지 않는 전설 지원 타워입니다. 주변 타워의 공격력·발사속도·치명타 확률을 강화합니다.'},
+{id:'comet',name:'혜성 추적포',g:4,price:6800,cost:900,dmg:100,rate:2.1,range:4.4,c:'#f2a5d6',fx:{pierce:1,crit:[.18,2.4],boss:.25},desc:'빠른 관통 탄환을 연속 발사합니다. 일반 적과 보스 모두에게 안정적인 화력을 제공합니다.'},
 {id:'eclipse',name:'종말의 왕좌',g:5,price:0,end:1,cost:1800,dmg:1350,rate:.72,range:5.4,c:'#ffdf62',fx:{pierce:1,boss:1.1,crit:[.28,3.5],exec:.2},desc:'[초고난도 완주 보상] 직선 관통 심판과 보스 추가 피해, 치명타, 약화된 적 처형을 겸하는 최종 보상 타워.'}];
 // 타워별 설치 상한: 공격 효율, 범위/제어, 경제력, 버프 중첩을 고려한 개별 밸런스
 T.push({id:'echo_lens',name:'메아리 렌즈',g:4,price:9200,cost:1150,dmg:48,rate:1.25,range:3.8,c:'#8ee7ff',fx:{},desc:'4번째 공격마다 표적 주변에 직전 공격의 메아리를 남겨 추가 피해를 줍니다. 적이 몰릴수록 강해지는 파동형 타워.'});
@@ -627,6 +675,16 @@ sun:"<circle cx='32' cy='32' r='13' fill='$c'/><path d='M32 6V16M32 48V58M6 32H1
 chrono:"<circle cx='32' cy='32' r='20' fill='none' stroke='$c' stroke-width='5'/><path d='M32 18V32L42 38' stroke='#fff' stroke-width='4' fill='none' stroke-linecap='round'/>",evo_sniper:"<circle cx='32' cy='32' r='23' fill='none' stroke='$c' stroke-width='5'/><path d='M32 5v54M5 32h54M19 19l26 26M45 19 19 45' stroke='#fff' stroke-width='2'/><circle cx='32' cy='32' r='7' fill='$c' stroke='#fff' stroke-width='2'/><path d='M32 4l4 8h-8z' fill='#ffd34d'/>",evo_gatling:"<rect x='12' y='8' width='8' height='30' rx='3' fill='$c'/><rect x='28' y='8' width='8' height='30' rx='3' fill='$c'/><rect x='44' y='8' width='8' height='30' rx='3' fill='$c'/><circle cx='32' cy='43' r='11' fill='#fff'/><path d='M35 27l-8 13h7l-4 11 12-16h-7z' fill='#ffe14d'/>",evo_poison:"<path d='M26 8h12v11l13 27a5 5 0 0 1-5 7H18a5 5 0 0 1-5-7l13-27z' fill='$c' stroke='#fff' stroke-width='2'/><path d='M20 39h24' stroke='#fff' stroke-width='3'/><circle cx='27' cy='33' r='3' fill='#dfff8a'/><circle cx='38' cy='46' r='3' fill='#dfff8a'/>",abyss:"<circle cx='32' cy='32' r='23' fill='#23143a' stroke='$c' stroke-width='5'/><path d='M11 32Q32 8 53 32Q32 56 11 32Z' fill='$c' stroke='#fff' stroke-width='2'/><circle cx='32' cy='32' r='8' fill='#12091e' stroke='#fff' stroke-width='2'/><circle cx='32' cy='32' r='3' fill='#ffd34d'/>",bounty:"<circle cx='32' cy='32' r='22' fill='$c' stroke='#fff' stroke-width='3'/><circle cx='32' cy='32' r='13' fill='none' stroke='#fff' stroke-width='2'/><path d='M32 20v24M26 26h10l-1 6h-8l-1 6h10' fill='none' stroke='#fff' stroke-width='2'/>",echo:"<circle cx='32' cy='32' r='7' fill='$c'/><path d='M18 22a16 16 0 0 0 0 20M46 22a16 16 0 0 1 0 20M12 16a24 24 0 0 0 0 32M52 16a24 24 0 0 1 0 32' fill='none' stroke='$c' stroke-width='4'/>",acid:"<path d='M25 8h14v11l11 25a6 6 0 0 1-5 9H19a6 6 0 0 1-5-9l11-25z' fill='$c' stroke='#fff' stroke-width='2'/><path d='M19 39h26M27 27l3 4 4-6 4 6' fill='none' stroke='#eaff9a' stroke-width='3'/>",fieldrepair:"<path d='M39 9a15 15 0 0 0-18 19L8 41a6 6 0 0 0 9 9l13-13A15 15 0 0 0 49 19l-9 9-8-2-2-8z' fill='$c' stroke='#fff' stroke-width='2'/>",signal:"<path d='M32 20v34M24 54h16M26 23a9 9 0 0 1 12 0M20 17a17 17 0 0 1 24 0M14 11a25 25 0 0 1 36 0' fill='none' stroke='$c' stroke-width='4' stroke-linecap='round'/><circle cx='32' cy='20' r='5' fill='#fff'/>",default:"<path d='M14 9H42L54 21V48L43 56H15L7 45V20Z' fill='$c' stroke='#fff' stroke-width='2.5' stroke-linejoin='round'/><path d='M18 18H39L45 25V42L38 48H18L14 42V25Z' fill='#263247' stroke='#fff' stroke-width='1.5' stroke-linejoin='round'/><path d='M23 27L37 27L32 39H23Z' fill='#ffe58a' stroke='#fff' stroke-width='1.5'/>",
 };
 
+ballista:"<path d='M11 17L53 17M16 12L48 12M32 12V50' stroke='$c' stroke-width='5' stroke-linecap='round'/><path d='M21 20L32 7L43 20L32 16Z' fill='#fff0c2' stroke='$c' stroke-width='2'/><path d='M16 43L48 43' stroke='#fff' stroke-width='4' stroke-linecap='round'/>",
+hawk:"<path d='M7 35Q19 8 32 23Q45 8 57 35L39 31L32 47L25 31Z' fill='$c' stroke='#fff' stroke-width='2' stroke-linejoin='round'/><path d='M25 29L32 35L39 29' fill='none' stroke='#243247' stroke-width='3'/><circle cx='36' cy='26' r='2.5' fill='#ffe58a'/>",
+sapper:"<path d='M32 7L39 20L54 17L46 31L55 44L39 43L32 57L25 43L9 44L18 31L10 17L25 20Z' fill='$c' stroke='#fff' stroke-width='2' stroke-linejoin='round'/><circle cx='32' cy='32' r='9' fill='#263247' stroke='#eaff9a' stroke-width='2'/><path d='M28 27L36 37M36 27L28 37' stroke='#eaff9a' stroke-width='2.5'/>",
+ricochet:"<circle cx='32' cy='32' r='8' fill='$c' stroke='#fff' stroke-width='2'/><circle cx='13' cy='16' r='6' fill='$c' stroke='#fff' stroke-width='2'/><circle cx='51' cy='16' r='6' fill='$c' stroke='#fff' stroke-width='2'/><circle cx='13' cy='49' r='6' fill='$c' stroke='#fff' stroke-width='2'/><circle cx='51' cy='49' r='6' fill='$c' stroke='#fff' stroke-width='2'/><path d='M18 20L26 27M46 20L38 27M18 45L26 37M46 45L38 37' stroke='#fff' stroke-width='2.5'/>",
+shrine:"<path d='M8 53V23L32 8L56 23V53Z' fill='$c' stroke='#fff' stroke-width='2.5' stroke-linejoin='round'/><path d='M17 48V27L32 17L47 27V48Z' fill='#273247' stroke='#fff0c2' stroke-width='2'/><circle cx='32' cy='32' r='8' fill='$c' stroke='#fff' stroke-width='2'/><path d='M32 19V11M19 32H11M45 32H53M32 45V53' stroke='#fff0c2' stroke-width='2.5'/>",
+bloom:"<circle cx='32' cy='32' r='8' fill='#fff0a6' stroke='$c' stroke-width='2'/><path d='M32 24Q13 4 14 25Q15 33 26 33Q6 42 23 53Q31 57 34 39Q42 60 51 44Q55 34 39 31Q58 22 45 12Q36 7 32 24Z' fill='$c' stroke='#fff' stroke-width='2' stroke-linejoin='round'/>",
+siege:"<path d='M12 39L19 17H44L52 39Z' fill='$c' stroke='#fff' stroke-width='2'/><rect x='26' y='7' width='12' height='31' rx='4' fill='#f6e4c8' stroke='$c' stroke-width='2'/><path d='M8 42H56V53H8Z' fill='#354256' stroke='#fff' stroke-width='2'/><circle cx='18' cy='53' r='4' fill='$c' stroke='#fff'/><circle cx='46' cy='53' r='4' fill='$c' stroke='#fff'/>",
+monsoon:"<path d='M11 31Q8 13 27 12Q43 4 51 20Q62 34 45 43Q27 52 16 41Z' fill='$c' stroke='#fff' stroke-width='2'/><path d='M20 31Q29 18 40 29Q48 38 36 43Q27 47 25 37' fill='none' stroke='#e6fbff' stroke-width='3' stroke-linecap='round'/><path d='M20 49L17 57M32 49L29 57M44 49L41 57' stroke='#8deaff' stroke-width='3' stroke-linecap='round'/>",
+guardian:"<path d='M32 5L54 14V30Q51 47 32 58Q13 47 10 30V14Z' fill='$c' stroke='#fff' stroke-width='2.5'/><path d='M32 15L44 21V31Q42 40 32 47Q22 40 20 31V21Z' fill='#273247' stroke='#fff0bd' stroke-width='2'/><path d='M24 31L30 37L41 24' fill='none' stroke='#fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/>",
+comet:"<path d='M13 48L25 16L48 8L56 31L25 43Z' fill='$c' stroke='#fff' stroke-width='2' stroke-linejoin='round'/><path d='M18 43L5 56M23 47L15 59M13 36L5 42' stroke='#ffe58a' stroke-width='3' stroke-linecap='round'/><circle cx='40' cy='23' r='6' fill='#fff0bc' stroke='$c' stroke-width='2'/>",
 
 
 
@@ -740,8 +798,8 @@ const SAVE_KEY='td_save2',SAVE_BACKUP_KEY='td_save2_backup',SAVE_VERSION=3;
 const isSaveObject=x=>!!x&&typeof x==='object'&&!Array.isArray(x),asRecord=x=>isSaveObject(x)?x:{};
 const readStoredSave=key=>{try{const x=JSON.parse(localStorage.getItem(key));return isSaveObject(x)&&Number.isFinite(x.coin)&&Array.isArray(x.own)&&Array.isArray(x.lo)?x:null}catch(e){return null}};
 let loadedSave=readStoredSave(SAVE_KEY),restoredBackup=false;if(!loadedSave){loadedSave=readStoredSave(SAVE_BACKUP_KEY);restoredBackup=!!loadedSave}
-let SV={coin:150,best:{},skin:{},sk:{},set:{theme:'',boss:1},ss:{},clr:{},tr:{},sp:0,dx:{e:{},f:{}},st:{g:0,w:0,k:0,b:0,p:0,f:0,s:0,mw:0},ach:{},end:{best:0,by:{},claimed:{}},gem:0,own:['arrow'],lo:['arrow']};if(loadedSave)Object.assign(SV,loadedSave);SV.version=SAVE_VERSION;
-SV.set={theme:'',boss:1,...asRecord(SV.set)};SV.ss=asRecord(SV.ss);if(SV.ss.s2&&!SV.ss.s3){SV.ss.s3=SV.ss.s2;SV.ss.s2={xp:0,cl:[],v:2}};['best','skin','sk','ss','clr','tr','txp'].forEach(k=>SV[k]=asRecord(SV[k]));SV.dx=asRecord(SV.dx);SV.dx.e=asRecord(SV.dx.e);SV.dx.f=asRecord(SV.dx.f);SV.st={g:0,w:0,k:0,b:0,p:0,f:0,s:0,mw:0,...asRecord(SV.st)};SV.ach=asRecord(SV.ach);SV.secret=asRecord(SV.secret);SV.ultraReward=Number(SV.ultraReward)||0;SV.end={best:0,by:{},claimed:{},...asRecord(SV.end)};SV.end.by=asRecord(SV.end.by);SV.end.claimed=asRecord(SV.end.claimed);SV.own=[...new Set((Array.isArray(SV.own)?SV.own:[]).filter(id=>typeof id==='string'&&TD(id)))];if(!SV.own.length)SV.own=['arrow'];SV.lo=[...new Set((Array.isArray(SV.lo)?SV.lo:[]).filter(id=>typeof id==='string'&&SV.own.includes(id)))].slice(0,MAXSLOT);SV.coin=Math.max(0,Number(SV.coin)||0);SV.gem=Math.max(0,Number(SV.gem)||0);SV.sp=Math.max(0,Number(SV.sp)||0);
+let SV={coin:150,reverse:{wins:0,best:0,clears:{},milestones:{}},best:{},skin:{},sk:{},set:{theme:'',boss:1},ss:{},clr:{},tr:{},sp:0,dx:{e:{},f:{}},st:{g:0,w:0,k:0,b:0,p:0,f:0,s:0,mw:0},ach:{},end:{best:0,by:{},claimed:{}},gem:0,own:['arrow'],lo:['arrow']};if(loadedSave)Object.assign(SV,loadedSave);SV.version=SAVE_VERSION;
+SV.set={theme:'',boss:1,...asRecord(SV.set)};SV.ss=asRecord(SV.ss);if(SV.ss.s2&&!SV.ss.s3){SV.ss.s3=SV.ss.s2;SV.ss.s2={xp:0,cl:[],v:2}};['best','skin','sk','ss','clr','tr','txp'].forEach(k=>SV[k]=asRecord(SV[k]));SV.dx=asRecord(SV.dx);SV.dx.e=asRecord(SV.dx.e);SV.dx.f=asRecord(SV.dx.f);SV.st={g:0,w:0,k:0,b:0,p:0,f:0,s:0,mw:0,...asRecord(SV.st)};SV.ach=asRecord(SV.ach);SV.secret=asRecord(SV.secret);SV.reverse={wins:0,best:0,clears:{},milestones:{},...asRecord(SV.reverse)};SV.reverse.clears=asRecord(SV.reverse.clears);SV.reverse.milestones=asRecord(SV.reverse.milestones);SV.ultraReward=Number(SV.ultraReward)||0;SV.end={best:0,by:{},claimed:{},...asRecord(SV.end)};SV.end.by=asRecord(SV.end.by);SV.end.claimed=asRecord(SV.end.claimed);SV.own=[...new Set((Array.isArray(SV.own)?SV.own:[]).filter(id=>typeof id==='string'&&TD(id)))];if(!SV.own.length)SV.own=['arrow'];SV.lo=[...new Set((Array.isArray(SV.lo)?SV.lo:[]).filter(id=>typeof id==='string'&&SV.own.includes(id)))].slice(0,MAXSLOT);SV.coin=Math.max(0,Number(SV.coin)||0);SV.gem=Math.max(0,Number(SV.gem)||0);SV.sp=Math.max(0,Number(SV.sp)||0);
 if(restoredBackup){try{localStorage.setItem(SAVE_KEY,JSON.stringify(SV))}catch(e){}}
 const save=()=>{try{const prev=localStorage.getItem(SAVE_KEY);if(prev){try{const old=JSON.parse(prev);if(isSaveObject(old)&&Number.isFinite(old.coin)&&Array.isArray(old.own)&&Array.isArray(old.lo))localStorage.setItem(SAVE_BACKUP_KEY,prev)}catch(e){}}SV.version=SAVE_VERSION;localStorage.setItem(SAVE_KEY,JSON.stringify(SV));return true}catch(e){console.warn('진행 저장에 실패했습니다.',e);return false}};
 let skipExitSave=false;const resetProgress=()=>{skipExitSave=true;try{localStorage.removeItem(SAVE_KEY);localStorage.removeItem(SAVE_BACKUP_KEY)}catch(e){}location.reload()};const saveOnExit=()=>{if(!skipExitSave)save()};window.addEventListener('pagehide',saveOnExit);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveOnExit()});
@@ -931,7 +989,7 @@ RVC={slime:10,bat:12,rogue:24,knight:30,ghost:28,golem:35,shaman:40,troll:45,wyv
 RVK={slime:1,bat:1,rogue:1,knight:2,ghost:2,golem:3,shaman:2,troll:3,wyvern:3,wraith:4,warden:14,lich:14,boss:35},
 RVDECK=[['arrow','cannon','frost','tesla'],['gatling','poison','inferno','crossbow'],['revolver','rime','ember','spark'],['shotgun','hail','miasma','coil'],['archer','storm','bounty','echo']];
 function setMode(m){if(DIFFS[S.diff].ultra){S.inf=S.rv=S.mod=0;openSetup();return}const c=S.inf?1:S.rv?2:S.mod?3:0,n=c==m?0:m;S.inf=n==1;S.rv=n==2;S.mod=n==3;openSetup()}
-function rvInit(){const di=Math.min(G.d.di||0,6);G.lo=[];G.sel=-1;G.d.waves=9999;G.gold=90;G.life=G.d.life=60+di*30;G.rv={t:0,time:420,ic:0,ai:8,up:24,dk:RVDECK[Math.random()*RVDECK.length|0],di,tr:0,bank:720,seq:0};rvBuild(1);rvBuild(1)}
+function rvInit(){const di=Math.max(0,Math.min(6,S.diff|0));G.lo=[];G.sel=-1;G.d.waves=9999;G.gold=90;G.life=G.d.life=60+di*30;G.rv={t:0,time:420,ic:0,ai:8,up:24,dk:RVDECK[Math.random()*RVDECK.length|0],di,tr:0,bank:720,seq:0};rvBuild(1);rvBuild(1)}
 function rvBuild(free=0){const r=G.rv;if(!free&&G.tw.length>=10+r.di*3)return false;const ids=r.dk;let choices=[];for(let q=0;q<ids.length;q++){const ix=(r.seq+q)%ids.length,d=TD(ids[ix]);if(d&&(!d.cl||G.cl.size)){const cost=Math.max(70,Math.round(d.cost*.42));if(free||r.bank>=cost)choices.push({id:ids[ix],ix,d,cost})}}if(!choices.length)return false;
 // Prefer a tower that answers the current wave's biggest threat (air/hidden/armour), otherwise rotate the deck.
 const threats=G.en.filter(e=>e.hp>0),needAir=threats.some(e=>e.tr.air),needHidden=threats.some(e=>e.tr.hid),needArmor=threats.some(e=>(e.tr.armor||0)>=.3);choices.sort((a,b)=>{const score=x=>(needAir&&x.d.aa?5:0)+(needHidden&&x.d.hd?4:0)+(needArmor&&(x.d.fx.pierce||x.d.fx.dot)?2:0)+((x.ix-r.seq%ids.length+ids.length)%ids.length===0?1:0);return score(b)-score(a)});const pick=choices[0],def=pick.d,rng=def.range*C;
@@ -1363,6 +1421,137 @@ $('menu').style.backgroundImage=`url('${uri(mapSVG(MAPS[0]))}')`;
   const originalShowEnd=show;
 })();
 
+
+/* Give special maps and reverse mode their own visible long-term progression. */
+(function(){
+  const SPECIAL_GOALS = {
+    8:{n:'망령의 한기: 감속·결빙 타워 설치',test:g=>g.stats.ids.some(id=>{const f=TD(id).fx;return !!(f.slow||f.frz)})},
+    9:{n:'화산의 심장: 화상 또는 범위 타워 설치',test:g=>g.stats.ids.some(id=>{const f=TD(id).fx;return !!(f.dot||f.splash)})},
+    10:{n:'영원한 겨울: 기지 체력 70% 이상 유지',test:g=>g.life>=g.d.life*.7},
+    11:{n:'뇌전의 요새: 연쇄 또는 치명타 타워 설치',test:g=>g.stats.ids.some(id=>{const f=TD(id).fx;return !!(f.chain||f.crit)})}
+  };
+  SV.missions.specialClears=SV.missions.specialClears&&typeof SV.missions.specialClears==='object'?SV.missions.specialClears:{};
+  SV.missions.specialGoals=SV.missions.specialGoals&&typeof SV.missions.specialGoals==='object'?SV.missions.specialGoals:{};
+  SV.missions.specialMilestones=SV.missions.specialMilestones&&typeof SV.missions.specialMilestones==='object'?SV.missions.specialMilestones:{};
+
+  const baseOpenSetupV2=openSetup;
+  openSetup=function(){
+    baseOpenSetupV2();
+    const root=$('setup');
+    if(!root)return;
+
+    root.querySelectorAll('.card').forEach(card=>{
+      const map=MAPS.find(m=>card.innerText.includes(m.n));
+      if(!map||!map.sp)return;
+      const mi=MAPS.indexOf(map),goal=SPECIAL_GOALS[mi];
+      if(!goal)return;
+      const label=card.querySelector('.map-goal');
+      const text='특수 목표: '+goal.n+(SV.missions.specialGoals[mi]?' · 달성':'');
+      if(label)label.textContent=text;
+      else card.insertAdjacentHTML('beforeend','<small class="map-goal">'+text+'</small>');
+    });
+
+    if(S.tab===1){
+      const stages=DIFFS.map((d,i)=>d.sp?{d:d,i:i}:null).filter(Boolean);
+      const done=stages.filter(x=>SV.clr[x.i]).length;
+      const rows=stages.map(x=>'<span class="chip2">'+x.d.n+' · '+(SV.clr[x.i]?'돌파':'미돌파')+'</span>').join(' ');
+      const h=root.querySelector('h3');
+      if(h)h.insertAdjacentHTML('beforebegin',
+        '<div class="pn special-expedition" style="margin:8px 0;border-color:#b56bff">'+
+        '<b>특별 원정 · '+done+'/4개 전선 돌파</b>'+
+        '<p>각 전선에는 고유 지형 효과와 맵 목표가 있습니다. 첫 클리어 보너스는 코인 400개와 젬 4개, 맵 목표 보너스는 코인 350개와 젬 3개입니다.</p>'+
+        '<div class="row" style="gap:6px;margin:6px 0">'+rows+'</div>'+
+        '<small>누적 보너스: 2개 전선 돌파 시 코인 700개·젬 5개, 4개 전선 돌파 시 코인 1,500개·젬 10개</small></div>');
+    }
+
+    if(S.tab===0&&!DIFFS[S.diff].ultra){
+      const r=SV.reverse,done=Array.from({length:7},(_,i)=>r.clears[i]?1:0).reduce((a,b)=>a+b,0);
+      const next=[3,5,7].find(n=>done<n);
+      const bestName=r.best?DIFFS[r.best-1].n:'없음';
+      const h=Array.from(root.querySelectorAll('h3')).find(x=>x.textContent.includes('모드'));
+      if(h)h.insertAdjacentHTML('afterend',
+        '<div class="pn reverse-progress" style="margin:7px 0;border-color:#3fe0c5">'+
+        '<b>리버스 전장 기록 · 난이도별 '+done+'/7 격파</b>'+
+        '<p>누적 승리 '+(r.wins||0)+'회 · 최고 격파 난이도 '+bestName+'</p>'+
+        '<small>난이도를 높이면 AI의 기지 체력·증원 속도·방어 규모가 함께 증가합니다. 난이도별 첫 승리에는 추가 코인과 젬이 지급됩니다.</small>'+
+        '<p style="margin-bottom:0"><small>'+(next?'다음 단계 보상: '+next+'개 난이도 격파':'모든 난이도 격파 완료')+' · 3/5/7단계 보상 누적</small></p></div>');
+      const reverseButton=Array.from(root.querySelectorAll('button')).find(b=>{const x=b.querySelector('b');return x&&x.textContent.includes('리버스 모드')});
+      if(reverseButton){const small=reverseButton.querySelector('small');if(small)small.textContent='AI 기지 공격 · 선택 난이도에 따라 AI 강화 · 첫 승리 보상';}
+    }
+  };
+
+  const baseFinV2=fin;
+  fin=function(win){
+    const g=G,d=DIFFS[S.diff],mapIndex=S.map,alreadyCleared=!!SV.clr[S.diff];
+    baseFinV2(win);
+    if(!win||!g||!d||!d.sp||g.challenge)return;
+    const goal=SPECIAL_GOALS[mapIndex],messages=[];
+    let changed=false;
+
+    if(!alreadyCleared&&!SV.missions.specialClears[mapIndex]){
+      SV.missions.specialClears[mapIndex]=1;
+      SV.coin+=400;SV.gem=(SV.gem|0)+4;
+      messages.push('<p class="feature-result success">특별 원정 첫 돌파 보너스 · 코인 +400 · 젬 +4</p>');
+      changed=true;
+    }
+    if(goal&&!SV.missions.specialGoals[mapIndex]&&goal.test(g)){
+      SV.missions.specialGoals[mapIndex]=1;
+      SV.coin+=350;SV.gem=(SV.gem|0)+3;
+      messages.push('<p class="feature-result success">특수 목표 달성: '+goal.n+' · 코인 +350 · 젬 +3</p>');
+      changed=true;
+    }else if(goal&&!SV.missions.specialGoals[mapIndex]){
+      messages.push('<p class="feature-result">특수 목표 미달: '+goal.n+' · 다음 도전에서 달성할 수 있습니다.</p>');
+    }
+
+    const cleared=DIFFS.map((x,i)=>x.sp&&SV.clr[i]?1:0).reduce((a,b)=>a+b,0);
+    const milestones=[{n:2,c:700,g:5},{n:4,c:1500,g:10}];
+    milestones.forEach(m=>{
+      const key=String(m.n);
+      if(cleared>=m.n&&!SV.missions.specialMilestones[key]){
+        SV.missions.specialMilestones[key]=1;
+        SV.coin+=m.c;SV.gem=(SV.gem|0)+m.g;
+        messages.push('<p class="feature-result success">특별 원정 누적 보상 · '+m.n+'/4개 돌파 · 코인 +'+m.c+' · 젬 +'+m.g+'</p>');
+        changed=true;
+      }
+    });
+    if(changed)save();
+    const card=$('end').querySelector('.end-card');
+    if(card&&messages.length)card.insertAdjacentHTML('beforeend',messages.join(''));
+  };
+
+  const baseFinRvV2=finRv;
+  finRv=function(win){
+    const g=G,di=g&&g.rv?Math.max(0,Math.min(6,g.rv.di|0)):0;
+    baseFinRvV2(win);
+    if(!win||!g)return;
+    const r=SV.reverse;
+    r.wins=(r.wins|0)+1;
+    r.best=Math.max(r.best||0,di+1);
+    let bonusCoin=0,bonusGem=0;
+    const notes=[];
+    if(!r.clears[di]){
+      r.clears[di]=1;
+      const c=250+di*100,gem=2+Math.floor(di/2);
+      bonusCoin+=c;bonusGem+=gem;
+      notes.push('난이도 첫 격파 +'+c+' 코인 · 젬 +'+gem);
+    }
+    const count=Object.keys(r.clears).filter(k=>r.clears[k]).length;
+    [{n:3,c:500,g:4},{n:5,c:1000,g:8},{n:7,c:2000,g:15}].forEach(m=>{
+      const key=String(m.n);
+      if(count>=m.n&&!r.milestones[key]){
+        r.milestones[key]=1;bonusCoin+=m.c;bonusGem+=m.g;
+        notes.push(m.n+'개 난이도 격파 보너스 +'+m.c+' 코인 · 젬 +'+m.g);
+      }
+    });
+    if(bonusCoin)SV.coin+=bonusCoin;
+    if(bonusGem)SV.gem=(SV.gem|0)+bonusGem;
+    if(bonusCoin||bonusGem){
+      const p=$('end').querySelector('.end-card p');
+      if(p)p.insertAdjacentHTML('beforeend','<br><b>리버스 추가 보상</b><br>'+notes.join('<br>')+'<br>추가 합계: 코인 +'+bonusCoin+' · 젬 +'+bonusGem);
+      save();
+    }
+  };
+})();
 
 /* Phone-wide landscape mode: request native orientation on the first interaction. */
 (function(){
